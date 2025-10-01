@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111827" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>ReceiptScanner PWA</title>
+
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!-- Tesseract.js (client-side OCR) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>ReceiptScanner</h1>
+      <p class="subtitle">Camera capture + on-device OCR (PWA)</p>
+    </header>
+
+    <main class="container">
+      <section class="camera">
+        <div class="video-wrapper">
+          <video id="camera" playsinline></video>
+        </div>
+        <div class="controls">
+          <button id="startBtn" class="btn">Start Camera</button>
+          <button id="captureBtn" class="btn primary" disabled>Capture & OCR</button>
+        </div>
+
+        <div class="fallback">
+          <label class="file-label">
+            <input type="file" id="fileInput" accept="image/*" capture="environment" />
+            Upload Photo (fallback)
+          </label>
+        </div>
+
+        <canvas id="snapshot" class="hidden"></canvas>
+      </section>
+
+      <section class="output">
+        <div id="status" class="status">Ready</div>
+        <pre id="textOutput" class="text-output" aria-live="polite"></pre>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>Works best over HTTPS. iOS Safari requires a user gesture to start the camera.</small>
+    </footer>
+
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+        });
+      }
+    </script>
+  </body>
+  </html>
+
+
